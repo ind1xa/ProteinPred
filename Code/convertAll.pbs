@@ -1,0 +1,27 @@
+#!/bin/bash
+# Author: MDL, 2025
+ 
+#PBS -q cpu
+#PBS -N convertall
+#PBS -l select=1:ncpus=4:mem=40GB
+
+module load cray-python/3.9.13.1
+
+PATH1=/lustre/group/NR-2025-03-003/Project
+INPUT_FOLDER=$PATH1/Data/DB_Lactob_original
+OUTPUT_FOLDER=$PATH1/Data/DB_Lactob
+REPORT_FOLDER=$PATH1/Report_Lactob
+ 
+cd $PBS_O_WORKDIR
+
+# read taxId-s
+TAXID_FILE=${PATH1}/Data/taxIDs_Lactobacillales_new.txt
+echo $TAXID_FILE
+
+echo python3 convertAll.py -t $TAXID_FILE -i $INPUT_FOLDER \
+									-r $REPORT_FOLDER -o $OUTPUT_FOLDER
+
+time python3 convertAll.py -t $TAXID_FILE -i $INPUT_FOLDER \
+									-r $REPORT_FOLDER -o $OUTPUT_FOLDER
+
+echo "Done."
